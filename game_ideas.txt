@@ -1,0 +1,337 @@
+CASE:CON - MİNİ OYUNLAR
+============================
+Genel kural: Oyunda para yok, tüm hesaplar puanla yapılır.
+Not: Puan dengesi Kasım 2026'da ayarlandı (Takma Ad, Ortaklık 3 tur,
+El Bombası gönderen +1, Azınlık +2, Açık Artırma ±3).
+
+SERİ YAPISI
+- Her seri her zaman 1. oyun (Takma Ad) ile başlar.
+- Her seri her zaman bir Final oyunu ile biter. Final oyunu 3 final
+  arasından rastgele seçilir (Lider Avı, Son Kasa, Son Tetik).
+- Aradaki oyunlar tamamen rastgele sırada gelir.
+
+ODA AYARLARI (kurucu lobide ayarlar)
+- Ara sorgu sayısı: 1 ile havuzdaki oyun sayısı arası.
+- Oyun havuzu: kurucu istemediği ara oyunları çıkarabilir (en az biri
+  kalır). Takma Ad ve final her zaman vardır.
+- Tempo: Hızlı / Normal / Rahat. Konuşma, karar ve sonuç süreleri
+  0,75 / 1 / 1,5 katı olur. Kurallardaki süreler Normal tempoya göredir.
+- Sorgu başlayınca oda: Kilitli (yeni kimse giremez) ya da Geç katılım
+  (yeni gelen sıradaki sorgudan, sondaki oyuncunun puanıyla girer).
+
+
+1. TAKMA AD
+-----------
+Kurulum:
+- Her oyuncu 30 saniye içinde kendine gizlice bir takma ad yazar
+  (2-16 karakter). Süre bitene kadar değiştirebilir.
+- Aynı takma adı iki kişi yazamaz (ilk yazan alır) ve takma ad bir
+  oyuncunun gerçek adı olamaz.
+- Yazmayana süre bitince rastgele bir takma ad verilir.
+
+Akış:
+1. Bütün takma adlar herkesin ekranına gelir; hangisinin kime ait
+   olduğu gizlidir.
+2. 60 saniyelik tartışma süresi başlar. Oyuncular takma adlar üzerine
+   konuşur ("bu adı kim yazar ki?"), birbirini sorgular, kendi takma
+   adını belli etmemeye çalışır.
+3. Süre bitince her oyuncu, kendi takma adı dışındaki her takma adı
+   bir oyuncuyla eşleştirir.
+
+Puanlama:
+- Tüm oyuncuların takma adlarını doğru tahmin eden her oyuncu +2 puan alır.
+- Tümünü doğru tahmin eden tek bir oyuncu varsa, o oyuncu +3 puan alır.
+- Takma adını kimsenin doğru eşleştiremediği oyuncu +1 puan alır.
+
+Strateji:
+- Takma adını saklamak hem +1 getirir hem de başkalarının "hepsini
+  bildim" puanını engeller.
+
+
+2. AÇIK ARTIRMA
+---------------
+Kurulum:
+- Ekrana bir eşya ve herkesin gördüğü tahmini değeri çıkar (örn. "~500").
+- Eşyanın gerçek değeri gizlidir ve tahmini değerin %60'ı ile %140'ı arasında
+  rastgele belirlenir (örn. 500 değerindeki eşya için 300 - 700 arası).
+- Rastgele seçilen bir oyuncunun ekranında, eşyanın değerinin hangi aralıkta
+  olduğu gösterilir (örn. "400 - 600 arası"). Bu oyuncu bilgisini
+  paylaşabilir, saklayabilir ya da blöf yapabilir.
+
+Akış:
+1. Açık artırma 0'dan başlar. Oyuncular artırma boyunca serbestçe konuşabilir.
+2. Teklifler "+10" butonuyla verilir. Her basış mevcut en yüksek teklifi
+   10 artırır.
+   Son teklifi veren oyuncu, başka biri teklif verene kadar tekrar teklif
+   veremez.
+3. Son tekliften sonra 15 saniye boyunca kimse teklif vermezse artırma kapanır.
+4. En yüksek teklifi veren eşyayı alır ve gerçek değer açıklanır.
+
+Puanlama:
+- En yüksek teklif gerçek değerin ALTINDAYSA:
+    Eşyayı alan oyuncu +3 puan alır.
+- En yüksek teklif gerçek değerin ÜSTÜNDEYSE:
+    Eşyayı alan oyuncu -3 puan alır.
+    Gerçek değerin altında ya da tam değerinde kalan en yüksek teklifi
+    veren oyuncu +1 puan alır.
+- En yüksek teklif gerçek değere TAM EŞİTSE:
+    Kimse puan almaz.
+
+
+3. FARKLI EMOJİ
+---------------
+Kurulum:
+- Herkesin ekranında aynı emoji gösterilir.
+- Rastgele seçilen bir oyuncunun ekranında farklı ama türü yakın bir emoji
+  gösterilir (örn. 🐶 - 🐺, 🍕 - 🍔).
+- Farklı emojiyi gören oyuncu, farklı olduğunu BİLMEZ.
+
+Kurallar:
+- Emojinin adını söylemek yasaktır.
+
+Akış:
+1. 2 dakika boyunca oyuncular birbirlerine sorular sorarak farklı emojiyi
+   gören kişiyi bulmaya çalışır.
+2. Süre bitince herkes farklı olduğunu düşündüğü kişiye oy verir.
+
+Puanlama:
+- Farklı olan oy çokluğuyla bulunursa:
+    Sadece ona oy veren oyuncular +1 puan alır.
+- Farklı olan bulunamazsa (oylar eşit çıkarsa da bulunamamış sayılır):
+    Farklı olan oyuncu +2 puan alır.
+
+
+4. SICAK PAKET
+--------------
+Kurulum:
+- 3 renkli paket vardır: Mavi, Kırmızı, Sarı.
+- Paketlerin içinde gizlice şu puanlar vardır: +2, -1, -2
+  (hangi rengin hangi puan olduğu rastgele belirlenir).
+- Paketler rastgele oyunculara dağıtılır.
+- Oyun süresi 2 dakikadır.
+
+Akış:
+1. Paketin ilk geldiği kişi, içinde ne olduğunu görür.
+2. İlk gelen kişi paketi "Gönder" butonuyla başka birine göndermek zorundadır.
+3. Sonraki kişiler paketin içeriğini göremez. Paketi gönderebilir ya da
+   elinde tutabilir.
+4. Sana gelen paketi 5 saniye geçmeden gönderemezsin.
+5. Bir oyuncu aynı anda birden fazla paket tutabilir.
+6. Herkes hangi renk paketin kimde olduğunu görür, ama içeriklerini göremez.
+7. Bir oyuncu bir paketi 30 saniyeden fazla elinde tutarsa, diğer oyuncular
+   o paketi ondan çalabilir.
+   - Paket gönderildiğinde ya da çalındığında 30 saniyelik sayaç yeni
+     sahibi için sıfırdan başlar.
+   - Birden fazla oyuncu aynı anda çalmaya çalışırsa butona ilk basan alır.
+8. 2 dakika dolunca oyun biter.
+
+Puanlama:
+- Oyun sonunda elinde paket kalan oyuncu, paketin içindeki puanı alır.
+
+
+5. ORTAKLIK (OYUN TEORİSİ)
+--------------------------
+Akış:
+1. 3 tur boyunca oyuncular ikili eşleştirilir (her tur yeni eş).
+2. Her eşleşmede ikili 15 saniye konuşur.
+3. Ardından ikisi de gizlice "Paylaş" ya da "Çal" seçer.
+4. Oyuncu sayısı tekse her turda bir oyuncu bekler.
+
+Puanlama (her eşleşme için):
+- İkisi de Paylaş:          ikisi de +1
+- Biri Çal, öbürü Paylaş:   çalan +2, paylaşan -1
+- İkisi de Çal:             ikisi de -2
+
+Not:
+- Eşleşmeler masada herkesin önünde konuşulur. Birine ihanet eden,
+  sonraki eşleşmelerde itibarını kaybeder.
+
+
+6. EL BOMBASI
+-------------
+Kurulum:
+- Rastgele bir oyuncunun ekranına el bombası düşer.
+- Bomba, ilk düştüğü andan itibaren 60-120 saniye arası rastgele bir sürede
+  patlar.
+- Bombanın kimde olduğunu sadece bombayı tutan oyuncu bilir. Onun ekranında
+  bir el bombası simgesi çıkar.
+
+Akış:
+1. Bombayı alan oyuncu onu "Gönder" butonuyla başka birine gönderebilir.
+2. Bomba eline gelen oyuncu, onu ancak 5 saniye sonra gönderebilir.
+3. Oyuncu bombayı göndermek yerine elinde tutup zaman da öldürebilir.
+4. Bomba, kendisini gönderen kişiye geri yollanabilir.
+
+Puanlama:
+- Bomba elinde patlayan oyuncu -2 puan alır.
+- Bombayı ona son gönderen oyuncu +1 puan alır (bomba hiç el
+  değiştirmediyse kimse almaz).
+
+
+7. KAPTAN
+---------
+Akış:
+1. Oyuncular bu el için bir kaptan seçmek üzere oylama yapar. Herkes
+   başka birine oy vermek zorundadır; kimse kendine oy veremez.
+   Oylar eşit çıkarsa eşit oy alanlar arasından rastgele biri kaptan olur.
+2. Kaptan, oyuncu sayısı kadar puandan oluşan bir puan havuzunu dağıtma
+   yetkisine sahiptir (örn. 6 oyuncu = 6 puan).
+3. Kaptan isterse kendine çok fazla puan ayırabilir. Puanlar sadece 0 ve
+   üzeri olarak dağıtılabilir.
+4. Kaptan oylamanın geçmesi için rüşvet vermek ya da oyuncuları ikna etmek
+   zorundadır. Rüşvet sadece dağılım içinde ve sözlü vaatlerle olur.
+   Sözler bağlayıcı değildir.
+5. Kalan oyuncular dağılımı gizli oyla "Kabul" ya da "Reddet" ile oylar.
+
+Puanlama:
+- Dağılım kabul edilirse herkes kaptanın belirlediği puanı alır.
+- Oylar eşit çıkarsa dağılım geçerli olur.
+- Dağılım reddedilirse kimse puan almaz, kaptan -2 puan alır.
+
+
+8. SAHTE DEDEKTÖR
+-----------------
+Kurulum:
+- Oyun log2(n) tur sürer (n = oyuncu sayısı, yukarı yuvarlanır).
+    4 oyuncu = 2 tur, 5-8 oyuncu = 3 tur
+- Her turda anlatıcı rastgele seçilir. Daha önce anlatıcı olmuş bir oyuncu
+  tekrar seçilmez.
+- Anlatıcının ekranında büyük harflerle iki emirden biri rastgele çıkar
+  (oran sabit değildir, tamamen rastgeledir):
+    "GERÇEK BİR ANINI ANLAT"
+    "İLGİNÇ BİR ANI UYDUR"
+- Diğer oyuncular emri göremez.
+
+Akış:
+1. Anlatıcı 45 saniye boyunca anısını anlatır ve herkesin inanmasını
+   sağlamaya çalışır.
+2. Diğer oyuncular anlatıcıya sorular sorup onu sıkıştırabilir.
+3. Süre sonunda dinleyiciler telefonlarından "İNANDIM" ya da "SAÇMALIYOR"
+   butonuna basar.
+
+Puanlama:
+- Doğru tahmin eden her dinleyici +1 puan alır.
+- Anlatıcı, kandırdığı her oyuncu için +1 puan alır.
+
+
+9. AZINLIK
+----------
+Kurulum:
+- Herkesin ekranında 3 buton çıkar: A, B, C.
+
+Akış:
+1. Oyuncular 20 saniye boyunca konuşur. Ne seçeceklerini söyleyebilir,
+   blöf yapabilir.
+2. Süre bitince herkes gizlice bir seçenek seçer ve telefonunu ters çevirir.
+3. "3-2-1" sayımıyla herkes telefonunu aynı anda açar.
+
+Puanlama:
+- En az kişinin seçtiği seçeneği seçen oyuncular +2 puan alır.
+- Birden fazla seçenek eşit derecede az seçildiyse, bu seçenekleri seçen
+  oyuncuların hepsi +2 puan alır.
+- Herkes aynı seçeneği seçerse herkes +2 puan alır.
+
+
+10. SOYGUN
+----------
+Akış:
+1. Oyuncular 1 dakika boyunca konuşur.
+2. Süre bitince herkes gizlice "Katıl" ya da "Sabote Et" butonuna basar.
+
+Puanlama:
+- Herkes katılırsa:                herkes +1
+- Tek kişi sabote ederse:          sabote eden +3, diğerleri 0
+- İki veya daha fazla kişi sabote ederse: sabote edenler -1, diğerleri 0
+
+
+========================================================================
+11. PARMAK İZİ
+--------------
+Kurulum:
+- Ekranda karanlık bir sorgu odası ve sönük bir lamba vardır.
+- Oyun 3 tur oynanır.
+
+Akış:
+1. Her turda lamba 2 ile 6 saniye arasında rastgele bir anda yanar.
+   Ne zaman yanacağı belli olmasın diye ekranda geri sayım gösterilmez.
+2. Lamba yanınca herkes olabildiğince hızlı ekrana basar.
+3. Lamba yandıktan sonra 3 saniye içinde basmayan o turu kaçırır.
+4. Her turun sonunda basış süreleri (milisaniye) en hızlıdan sıralanır.
+
+Puanlama:
+- Her turda en hızlı basan +1 puan alır (eşitlikte hepsi +1).
+- Lamba yanmadan basan "parmak izi bırakır": -1 puan.
+- İnsanüstü hızdaki (90 ms altı) basışlar da erken sayılır.
+
+Not:
+- Tepki süresi her oyuncunun kendi telefonunda ölçülür; ağ gecikmesi
+  sonucu etkilemez.
+
+
+FİNAL OYUNLARI
+========================================================================
+Her serinin sonunda aşağıdakilerden biri rastgele gelir.
+Ortak amaç: Geride kalan oyuncuların kazanmak için risk alması gerekir.
+
+
+FİNAL A. LİDER AVI
+------------------
+Kurulum:
+- O ana kadar en çok puanı olan oyuncu anlatıcı olur.
+- En yüksek puana sahip birden fazla oyuncu varsa hepsi sırayla anlatır.
+  Her anlatım için puanlar ayrıca ortaya konur. Anlatmayan lider, diğer liderin
+  anlatımında dinleyici olarak oynar.
+- Anlatıcının ekranında rastgele iki emirden biri çıkar:
+    "GERÇEK BİR ANINI ANLAT"
+    "İLGİNÇ BİR ANI UYDUR"
+- Anlatım başlamadan önce diğer oyuncular kendi puanlarından gizlice
+  istedikleri kadarını ortaya koyar (0'dan tüm puanlarına kadar).
+
+Akış:
+1. Lider 60 saniye boyunca anısını anlatır, diğerleri onu sorgular.
+2. Süre sonunda herkes "İNANDIM" ya da "SAÇMALIYOR" seçer.
+
+Puanlama:
+- Doğru bilen oyuncu, ortaya koyduğu puanın 2 katını alır.
+- Yanılan oyuncu ortaya koyduğu puanı kaybeder. Bu puan lidere geçer.
+
+
+FİNAL B. SON KASA
+-----------------
+Kurulum:
+- Herkes kendi puanından gizlice istediği kadarını ortak kasaya koyar.
+  0 puan koymak da serbesttir; 0 koyan oyuncu da "Kaç" seçebilir.
+
+Akış:
+1. Oyuncular 1 dakika boyunca konuşur.
+2. Süre bitince herkes gizlice "Paylaş" ya da "Kaç" butonuna basar.
+
+Puanlama:
+- Herkes paylaşırsa:               herkes koyduğunun 2 katını geri alır
+- Tek kişi kaçarsa:                kasanın tamamı onun olur
+- İki veya daha fazla kişi kaçarsa: kasa yanar, herkes koyduğunu kaybeder
+
+
+FİNAL C. SON TETİK
+------------------
+Akış:
+1. Oyun turlar halinde oynanır.
+2. Her turda herkes gizlice "Devam" ya da "Dur" seçer.
+3. Devam eden oyuncu, devam ettiği her tur için +1 puan biriktirir.
+4. Duran oyuncu biriktirdiği puanı güvenceye alır ve oyundan çıkar.
+5. Patlama ihtimali, 10 hazneli ve tek mermili bir revolverla oynanan
+   Rus ruleti gibi işler. Her turda tetik bir kez çekilir, silindir
+   yeniden çevrilmez:
+     1. tur: 1/10 (%10)      6. tur: 1/5 (%20)
+     2. tur: 1/9  (%11)      7. tur: 1/4 (%25)
+     3. tur: 1/8  (%12,5)    8. tur: 1/3 (%33)
+     4. tur: 1/7  (%14)      9. tur: 1/2 (%50)
+     5. tur: 1/6  (%17)     10. tur: 1/1 (%100)
+   Silah en geç 10. turda kesin patlar.
+6. Oyuncular seçim yapmadan önce konuşabilir ve blöf yapabilir
+   (örn. "Ben bir tur daha kalıyorum" deyip durmak).
+
+Puanlama:
+- Duran oyuncular biriktirdikleri puanı alır.
+- Patlama anında hâlâ devam eden oyuncular biriktirdiklerinin hepsini
+  kaybeder.

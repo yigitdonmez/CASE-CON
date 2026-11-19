@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Interim CASE:CON mark (stamp frame + "C:"), until the real logo replaces it. -->
+<svg width="456" height="456" viewBox="0 0 456 456" xmlns="http://www.w3.org/2000/svg">
+  <g transform="rotate(-8 228 228)">
+    <rect x="122" y="122" width="212" height="212" rx="6" fill="none" stroke="#1C1B19" stroke-width="14"/>
+    <rect x="140" y="140" width="176" height="176" rx="3" fill="none" stroke="#1C1B19" stroke-width="4"/>
+    <path d="M 236.3 185.7 A 40 40 0 1 0 236.3 242.3" fill="none" stroke="#1C1B19" stroke-width="26"/>
+    <rect x="260" y="184" width="20" height="20" fill="#7E1A16"/>
+    <rect x="260" y="224" width="20" height="20" fill="#7E1A16"/>
+    <rect x="172" y="284" width="112" height="16" fill="#1C1B19"/>
+  </g>
+</svg>

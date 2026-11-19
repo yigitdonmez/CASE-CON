@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Implicit styles. Tokens live in Resources/Styles/Theme.cs (single source of truth). -->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:t="clr-namespace:ProjectTrust.App.Styles">
+
+    <Style TargetType="Page" ApplyToDerivedTypes="True">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="BackgroundColor" Value="{x:Static t:Theme.Bg}" />
+    </Style>
+
+    <Style TargetType="NavigationPage">
+        <Setter Property="BarBackgroundColor" Value="{x:Static t:Theme.Bg}" />
+        <Setter Property="BarTextColor" Value="{x:Static t:Theme.Text}" />
+    </Style>
+
+    <Style TargetType="Label">
+        <Setter Property="TextColor" Value="{x:Static t:Theme.Text}" />
+        <Setter Property="FontFamily" Value="BodyMedium" />
+        <Setter Property="FontSize" Value="{x:Static t:Theme.FontBody}" />
+    </Style>
+
+    <Style TargetType="Button">
+        <Setter Property="TextColor" Value="{x:Static t:Theme.OnAccent}" />
+        <Setter Property="BackgroundColor" Value="{x:Static t:Theme.Accent}" />
+        <Setter Property="FontFamily" Value="Anton" />
+        <Setter Property="FontSize" Value="{x:Static t:Theme.FontButton}" />
+        <Setter Property="CornerRadius" Value="3" />
+        <Setter Property="BorderWidth" Value="0" />
+        <Setter Property="Padding" Value="18,10" />
+        <Setter Property="MinimumHeightRequest" Value="56" />
+        <Setter Property="MinimumWidthRequest" Value="56" />
+    </Style>
+
+    <Style TargetType="Entry">
+        <Setter Property="TextColor" Value="{x:Static t:Theme.Text}" />
+        <Setter Property="PlaceholderColor" Value="{x:Static t:Theme.TextFaint}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="FontFamily" Value="BodyMedium" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="MinimumHeightRequest" Value="56" />
+    </Style>
+
+    <Style TargetType="Editor">
+        <Setter Property="TextColor" Value="{x:Static t:Theme.Text}" />
+        <Setter Property="PlaceholderColor" Value="{x:Static t:Theme.TextFaint}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="FontFamily" Value="BodyMedium" />
+        <Setter Property="FontSize" Value="19" />
+    </Style>
+
+    <Style TargetType="Border">
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="BackgroundColor" Value="{x:Static t:Theme.Surface}" />
+    </Style>
+
+    <Style TargetType="ActivityIndicator">
+        <Setter Property="Color" Value="{x:Static t:Theme.Accent}" />
+    </Style>
+
+    <Style TargetType="ScrollView">
+        <Setter Property="VerticalScrollBarVisibility" Value="Never" />
+    </Style>
+</ResourceDictionary>

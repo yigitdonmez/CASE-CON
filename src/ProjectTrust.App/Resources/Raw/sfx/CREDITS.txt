@@ -1,0 +1,33 @@
+CASE:CON - sound effect credits
+============================
+
+Built by tools/import_sfx.py. Every source below is CC0 1.0 (public domain dedication):
+no attribution is required; sources are listed so their origin can always be shown.
+Format: 16-bit PCM WAV, mono, 44.1 kHz, trimmed, loudness evened out (peak <= -1 dBFS).
+
+tap1.wav    soft button click                    Kenney "ui-audio" pack, click3.ogg (kenney.nl)
+tap2.wav    soft button click (variant)          Kenney "ui-audio" pack, click5.ogg (kenney.nl)
+count1.wav  score count blip                     Kenney "interface-sounds" pack, select_001.ogg (kenney.nl)
+count2.wav  score count blip (variant)           Kenney "interface-sounds" pack, select_002.ogg (kenney.nl)
+tick.wav    last-seconds tick                    Kenney "interface-sounds" pack, tick_002.ogg (kenney.nl)
+good.wav    positive reveal                      Kenney "interface-sounds" pack, confirmation_002.ogg (kenney.nl)
+bad.wav     negative reveal                      Kenney "interface-sounds" pack, error_005.ogg (kenney.nl)
+paper1.wav  paper/folder slide                   Kenney "casino-audio" pack, card-shove-2.ogg (kenney.nl)
+paper2.wav  paper/folder slide (variant)         Kenney "casino-audio" pack, card-shove-4.ogg (kenney.nl)
+gavel.wav   gavel strike                         Kenney "impact-sounds" pack, impactWood_medium_002.ogg (kenney.nl)
+lamp.wav    lamp switch (Parmak İzi)             Kenney "interface-sounds" pack, switch_002.ogg (kenney.nl)
+toggle.wav  settings switch (sound on/off)       Kenney "interface-sounds" pack, toggle_002.ogg (kenney.nl)
+open.wav    sheet opens (in-game rules)          Kenney "interface-sounds" pack, maximize_001.ogg (kenney.nl)
+package1.wav parcel lands (Sıcak Paket)           Kenney "impact-sounds" pack, impactPlank_medium_001.ogg (kenney.nl)
+package2.wav parcel lands (variant)               Kenney "impact-sounds" pack, impactPlank_medium_003.ogg (kenney.nl)
+polygraph.wav polygraph switched on (Sahte Dedektör) Kenney "interface-sounds" pack, switch_002.ogg + Kenney "interface-sounds" pack, question_003.ogg (kenney.nl)
+type1.wav   typewriter key                       Freesound #160678 "typewriter.wav" by BMacZero (https://freesound.org/people/BMacZero/sounds/160678/)
+type2.wav   typewriter key (pitched variant)     Freesound #160678 "typewriter.wav" by BMacZero (https://freesound.org/people/BMacZero/sounds/160678/)
+type3.wav   typewriter key (pitched variant)     Freesound #160678 "typewriter.wav" by BMacZero (https://freesound.org/people/BMacZero/sounds/160678/)
+alarm.wav   time-up buzzer                       Freesound #54047 "buzzer.wav" by guitarguy1985 (https://freesound.org/people/guitarguy1985/sounds/54047/)
+boom.wav    explosion (El Bombası, Sıcak Paket)  Freesound #335152 "Explosion Test" by Apenguin73 (https://freesound.org/people/Apenguin73/sounds/335152/)
+stamp1.wav  rubber stamp                         Freesound #448474 "es-stamp.wav" by eddies2000 (https://freesound.org/people/eddies2000/sounds/448474/)
+stamp2.wav  rubber stamp (lower variant)         Freesound #448474 "es-stamp.wav" by eddies2000 (https://freesound.org/people/eddies2000/sounds/448474/)
+click.wav   dry fire click (Son Tetik)           Freesound #460852 "GUNRif_M1 GARAND DRY FIRE_MP.wav" by MPierluissi (https://freesound.org/people/MPierluissi/sounds/460852/)
+bell.wav    typewriter bell (new case page)      Freesound #444813 "typewriter bell" by MasterNavigator (https://freesound.org/people/MasterNavigator/sounds/444813/)
+bang.wav    gunshot (Son Tetik)                  Freesound #844540 "Gun (Pistol) Shot" by synth2 (https://freesound.org/people/synth2/sounds/844540/)
