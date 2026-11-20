@@ -115,7 +115,7 @@ public sealed class PlayerPicker : Grid
             Stroke = Theme.Stroke,
             StrokeShape = new RoundRectangle { CornerRadius = Theme.RadiusSmall },
             Rotation = Ui.Tilt(index) * 0.35,
-            Shadow = new Shadow { Brush = Brush.Black, Opacity = 0.10f, Radius = 4, Offset = new Point(1, 2) },
+            Shadow = Ui.PaperShadow(0.10f, 4, 1, 2),
         };
         if (!p.IsConnected) photo.Opacity = 0.5;
         Ui.Tappable(tile, () =>

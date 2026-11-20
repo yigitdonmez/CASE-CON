@@ -185,6 +185,16 @@ public static class Anim
     /// <summary>Rubber stamp landing on paper: comes in big, slams down slightly past 1.0, settles. ~260ms.</summary>
     public static async Task StampIn(VisualElement v, int index = 0, bool sound = true)
     {
+#if ANDROID
+        // Android: moving or scaling a tilted stamp left it cut off by its own (untilted) frame, so there the stamp
+        // only appears (with the thump and the sound). Always end visible, whatever happens to the fade.
+        v.Opacity = 0;
+        if (index > 0) await Task.Delay((int)(index * 140));
+        if (sound) Sfx.Play(SfxKind.Stamp);
+        Tick();
+        await v.FadeToAsync(0.92, 120);
+        v.Opacity = 0.92;
+#else
         v.Opacity = 0;
         v.Scale = 1.6;
         if (index > 0) await Task.Delay((int)(index * 140));
@@ -192,6 +202,7 @@ public static class Anim
         Tick();
         await Task.WhenAll(v.FadeToAsync(0.92, 90), v.ScaleToAsync(0.94, 120, Easing.CubicIn));
         await v.ScaleToAsync(1, 140, Easing.CubicOut);
+#endif
     }
 
     /// <summary>Press thump for stamp buttons.</summary>

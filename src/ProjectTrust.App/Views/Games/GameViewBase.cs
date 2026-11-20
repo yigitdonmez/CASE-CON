@@ -136,15 +136,46 @@ public abstract class GameViewBase<T> : ContentView, IStateView, IRulesSheet whe
         {
             var first = _bodyKey == null;
             _bodyKey = key;
+            DropFocus();
             var body = BuildBody(v);
             if (first) _body.Content = body;
             else _ = Anim.Crossfade(_body, body);
+            ScrollToTop(body);
         }
         Refresh(v);
 #if DEMO
         // Dev aid for screenshots: TRUST_DEMO_RULES=1 opens the rules sheet on every game screen.
         if (Environment.GetEnvironmentVariable("TRUST_DEMO_RULES") == "1" && !_rulesLayer.IsVisible)
             Dispatcher.Dispatch(ShowRules);
+#endif
+    }
+
+    /// <summary>
+    /// Android: a focused field (e.g. the alias entry) that disappears with the old body hands focus to the first
+    /// focusable view of the new one, and the scroll view jumps to it — the next screen opened scrolled down with
+    /// its top cut off. Drop the focus (and the keyboard) before swapping bodies.
+    /// </summary>
+    static void DropFocus()
+    {
+#if ANDROID
+        var activity = Platform.CurrentActivity;
+        var focused = activity?.CurrentFocus;
+        if (activity == null || focused == null) return;
+        var imm = (Android.Views.InputMethods.InputMethodManager?)activity.GetSystemService(Android.Content.Context.InputMethodService);
+        imm?.HideSoftInputFromWindow(focused.WindowToken, Android.Views.InputMethods.HideSoftInputFlags.None);
+        focused.ClearFocus();
+#endif
+    }
+
+    /// <summary>A new body always starts at its top (see <see cref="DropFocus"/>).</summary>
+    void ScrollToTop(View body)
+    {
+#if ANDROID
+        var scroll = body as ScrollView ?? (body as Layout)?.Children.OfType<ScrollView>().FirstOrDefault();
+        if (scroll == null) return;
+        // once right away and once after the crossfade, when Android's focus jump has had its chance
+        Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(60), () => _ = scroll.ScrollToAsync(0, 0, false));
+        Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(450), () => _ = scroll.ScrollToAsync(0, 0, false));
 #endif
     }
 

@@ -169,7 +169,7 @@ public sealed class SeriesEndView : ContentView, IStateView
             HeightRequest = 40,
             Rotation = Ui.Tilt(index),
             VerticalOptions = LayoutOptions.Center,
-            Shadow = new Shadow { Brush = Brush.Black, Opacity = 0.18f, Radius = 3, Offset = new Point(1, 2) },
+            Shadow = Ui.PaperShadow(0.18f, 3, 1, 2),
         };
         var name = Ui.Text(r.Name, Theme.FontBody + 2, isMe ? Theme.Blue : Theme.Ink, true);
         name.LineBreakMode = LineBreakMode.TailTruncation;

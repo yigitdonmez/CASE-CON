@@ -25,18 +25,20 @@ public sealed class AcikArtirmaGame(GameClient client) : GameViewBase<AcikArtirm
     {
         var narrator = Ui.Narrator("Bu eşya emanetten çıktı. Değerini bilen var mı, yoksa hepiniz mi rol yapıyorsunuz?");
 
-        _bid = Ui.Head("0", 84, Theme.Ink, TextAlignment.Start);
+        _bid = Ui.Head("0", 56, Theme.Ink, TextAlignment.Start);
         _bidderDot = Ui.Dot(Theme.TextFaint, 12);
         _bidder = Ui.Type("Henüz teklif yok", Theme.FontCaption, Theme.TextMuted, true);
         var bidderRow = Ui.Row(8, _bidderDot, _bidder);
-        _bid.Margin = new Thickness(0, 8, 0, 0);
-        var bidBlock = Ui.Stack(2, Ui.CaseLabel("Güncel teklif", Theme.Ink), _bid, bidderRow);
+        _bid.Margin = new Thickness(0, 4, 0, 0);
+        var bidBlock = Ui.Stack(0, Ui.CaseLabel("Güncel teklif", Theme.Ink), _bid, bidderRow);
+        bidBlock.VerticalOptions = LayoutOptions.Center;
 
         _plus = Ui.Button($"Teklif +{v.BidStep}", () =>
         {
             Anim.Tick();
             _ = Client.Act(Actions.Bid);
-        }, Theme.Accent, Theme.OnAccent, 96, 40);
+        }, Theme.Accent, Theme.OnAccent, 76, 32);
+        _plus.VerticalOptions = LayoutOptions.Center;
 
         _feed = new VerticalStackLayout { Spacing = 0 };
         var ledger = Ui.Stained(Ui.Card(Ui.Stack(8,
@@ -54,10 +56,13 @@ public sealed class AcikArtirmaGame(GameClient client) : GameViewBase<AcikArtirm
                 Ui.Type("Paylaş, sakla ya da blöf yap.", Theme.FontLabel, Theme.TextMuted, false, TextAlignment.Center)));
             children.Add(hint);
         }
-        children.Add(bidBlock);
-        children.Add(_plus);
         children.Add(ledger);
-        return Page(children.ToArray());
+        // The current bid and the bid button are the whole game under a ticking clock: pinned together at the
+        // bottom, never below the fold.
+        var action = new Grid { ColumnDefinitions = [new(new GridLength(0.9, GridUnitType.Star)), new(new GridLength(1.1, GridUnitType.Star))], ColumnSpacing = 12 };
+        action.Add(bidBlock, 0);
+        action.Add(_plus, 1);
+        return PageWithAction(action, children.ToArray());
     }
 
     /// <summary>Clear evidence bag with an ink "DELİL" header strip, the item inside, and a price tag hanging off the corner.</summary>
@@ -96,7 +101,7 @@ public sealed class AcikArtirmaGame(GameClient client) : GameViewBase<AcikArtirm
             StrokeThickness = 1.5,
             StrokeShape = new RoundRectangle { CornerRadius = 2 },
             Rotation = -1.2,
-            Shadow = new Shadow { Brush = Brush.Black, Opacity = 0.12f, Radius = 8, Offset = new Point(0, 4) },
+            Shadow = Ui.PaperShadow(0.12f, 8, 0, 4),
         };
 
         var host = new Grid { Padding = new Thickness(0, 0, 0, v.EstimatedPrice > 0 ? 30 : 0) };
@@ -117,7 +122,7 @@ public sealed class AcikArtirmaGame(GameClient client) : GameViewBase<AcikArtirm
                 HorizontalOptions = LayoutOptions.End,
                 VerticalOptions = LayoutOptions.End,
                 Margin = new Thickness(0, 0, 6, -30),
-                Shadow = new Shadow { Brush = Brush.Black, Opacity = 0.18f, Radius = 4, Offset = new Point(1, 2) },
+                Shadow = Ui.PaperShadow(0.18f, 4, 1, 2),
             };
             host.Add(tag);
         }
@@ -136,7 +141,7 @@ public sealed class AcikArtirmaGame(GameClient client) : GameViewBase<AcikArtirm
         {
             Spans =
             {
-                new Span { Text = v.CurrentBid.ToString(), FontFamily = Theme.FontHead, FontSize = 84 },
+                new Span { Text = v.CurrentBid.ToString(), FontFamily = Theme.FontHead, FontSize = 56 },
             },
         };
         _bidderDot.Color = bidder == null ? Theme.TextFaint : Theme.PlayerColor(bidder.ColorIndex);

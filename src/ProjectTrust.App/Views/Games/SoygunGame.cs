@@ -115,7 +115,7 @@ public sealed class SoygunGame(GameClient client) : GameViewBase<SoygunView>(cli
         StrokeThickness = 1,
         StrokeShape = new RoundRectangle { CornerRadius = 2 },
         Rotation = -1.2,
-        Shadow = new Shadow { Brush = Brush.Black, Opacity = 0.14f, Radius = 8, Offset = new Point(1, 4) },
+        Shadow = Ui.PaperShadow(0.14f, 8, 1, 4),
     };
 
     protected override View BuildBody(SoygunView v)

@@ -218,7 +218,7 @@ public sealed class SahteDedektorGame(GameClient client) : GameViewBase<SahteDed
             StrokeThickness = 0;
             Padding = new Thickness(12, 10, 12, 10);
             StrokeShape = new RoundRectangle { CornerRadius = 4 };
-            Shadow = new Shadow { Brush = Brush.Black, Opacity = 0.25f, Radius = 10, Offset = new Point(0, 5) };
+            Shadow = Ui.PaperShadow(0.25f, 10, 0, 5);
 
             for (var i = 0; i < Samples; i++) _buf[i] = 0.1 * Math.Sin(i * 0.4) + 0.05 * (_rng.NextDouble() - 0.5);
             Loaded += (_, _) => Start();

@@ -84,12 +84,12 @@ public sealed class HomePage : ContentPage
         var formTitle = Ui.Head("Kimlik tespiti", 46, Theme.Ink, TextAlignment.Start);
 
         // --- cover: title card ---
-        var logo = Ui.Head("CASE:CON", 72, Theme.Ink, TextAlignment.Start);
+        var logo = Ui.FitWidth(Ui.Head("CASE:CON", 72, Theme.Ink, TextAlignment.Start), 72);
         logo.MaxLines = 1;
         logo.LineBreakMode = LineBreakMode.NoWrap;
         logo.CharacterSpacing = 2;
         logo.LineHeight = 1;
-        logo.Margin = new Thickness(0, 26, 0, 0);
+        logo.Margin = new Thickness(0, 6, 0, 0);
         var bars = new HorizontalStackLayout
         {
             Spacing = 8,
@@ -108,19 +108,22 @@ public sealed class HomePage : ContentPage
             Ui.CaseLabel("4–8 şüpheli · tek masa", Theme.TextMuted));
         // a stain soaked into the cover's bottom-right corner (the card clips the rest)
         var coverPaper = new Grid();
+        // The padding sits on the inner stack, not on the card: Android clips a card's content at its padding, so
+        // stains placed inside the padding box could not reach the card's edge.
+        coverInner.Padding = new Thickness(18, 14, 18, 14);
+        coverPaper.Add(Ui.Stain("stain_a.png", 120, LayoutOptions.End, LayoutOptions.End, new Thickness(0, 0, -44, -38), 18));
+        coverPaper.Add(Ui.Stain("stain_c.png", 70, LayoutOptions.Start, LayoutOptions.End, new Thickness(-30, 0, 0, 44), 140, 0.85));
         coverPaper.Add(coverInner);
-        coverPaper.Add(Ui.Stain("stain_a.png", 120, LayoutOptions.End, LayoutOptions.End, new Thickness(0, 0, -62, -52), 18));
-        coverPaper.Add(Ui.Stain("stain_c.png", 76, LayoutOptions.Start, LayoutOptions.Start, new Thickness(-34, 104, 0, 0), 140, 0.85));
         _cover = new Border
         {
             Content = coverPaper,
-            Padding = new Thickness(18, 14, 18, 14),
+            Padding = 0,
             BackgroundColor = Theme.Paper,
             Stroke = Theme.Ink,
             StrokeThickness = 2,
             StrokeShape = new RoundRectangle { CornerRadius = Theme.RadiusSmall },
             Rotation = -1.2,
-            Shadow = new Shadow { Brush = Brush.Black, Opacity = 0.16f, Radius = 10, Offset = new Point(2, 5) },
+            Shadow = Ui.PaperShadow(0.16f, 10, 2, 5),
         };
         _coverStamp = Ui.StampMark("Gizli", Theme.Ink, 26, 12);
         _coverStamp.HorizontalOptions = LayoutOptions.End;

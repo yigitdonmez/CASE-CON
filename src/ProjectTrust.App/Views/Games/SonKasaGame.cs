@@ -103,7 +103,7 @@ public sealed class SonKasaGame(GameClient client) : GameViewBase<SonKasaView>(c
             StrokeThickness = 0,
             Padding = new Thickness(14, 12),
             StrokeShape = new RoundRectangle { CornerRadius = 4 },
-            Shadow = new Shadow { Brush = Brush.Black, Opacity = 0.25f, Radius = 10, Offset = new Point(0, 5) },
+            Shadow = Ui.PaperShadow(0.25f, 10, 0, 5),
         };
     }
 

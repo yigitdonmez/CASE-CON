@@ -181,7 +181,7 @@ public sealed class ScoreboardView : ContentView, IStateView
             HeightRequest = 44,
             VerticalOptions = LayoutOptions.Center,
             Rotation = Ui.Tilt(index) * 1.2,
-            Shadow = new Shadow { Brush = Brush.Black, Opacity = 0.18f, Radius = 3, Offset = new Point(1, 2) },
+            Shadow = Ui.PaperShadow(0.18f, 3, 1, 2),
         };
     }
 
@@ -209,7 +209,8 @@ public sealed class ScoreboardView : ContentView, IStateView
             Rotation = index % 2 == 0 ? -5 : 4,
             VerticalOptions = LayoutOptions.Center,
             MinimumWidthRequest = 44,
-            InputTransparent = true,
+            // Android: an input-transparent tilted tag is cut by its untilted frame (corners of the border missing)
+            InputTransparent = !OperatingSystem.IsAndroid(),
         };
     }
 

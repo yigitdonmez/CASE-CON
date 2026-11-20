@@ -52,7 +52,7 @@ public sealed class LiderAviGame(GameClient client) : GameViewBase<LiderAviView>
             Stroke = Theme.Stroke,
             StrokeThickness = 1,
             StrokeShape = new RoundRectangle { CornerRadius = 2 },
-            Shadow = new Shadow { Brush = Brush.Black, Opacity = 0.12f, Radius = 6, Offset = new Point(0, 3) },
+            Shadow = Ui.PaperShadow(0.12f, 6, 0, 3),
         };
         Ui.Stained(sheet, Ui.Corner.TopRight, "stain_b.png", 88, 60);
         // manila folder edge peeking out underneath

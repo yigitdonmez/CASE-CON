@@ -12,10 +12,32 @@ namespace ProjectTrust.App.Views.Common;
 /// </summary>
 public static partial class Ui
 {
-    static readonly CultureInfo Tr = new("tr-TR");
+    /// <summary>
+    /// Turkish-correct uppercase (i → İ, ı → I). Done by hand: Android release builds run without the Turkish
+    /// culture data, so ToUpper(tr-TR) there gives "GIR" instead of "GİR".
+    /// </summary>
+    public static string Upper(string s) => s.Replace('i', 'İ').Replace('ı', 'I').ToUpperInvariant();
 
-    /// <summary>Turkish-correct uppercase (i → İ).</summary>
-    public static string Upper(string s) => s.ToUpper(Tr);
+    /// <summary>
+    /// Shrinks a one-line label's font until the text fits the width it is given (never above
+    /// <paramref name="maxSize"/>). Letter spacing differs between platforms, so a fixed size that fits on one
+    /// screen can overflow on another (the cover logo on Android).
+    /// </summary>
+    public static T FitWidth<T>(T label, double maxSize, double minSize = 20) where T : Label
+    {
+        label.FontSize = maxSize;
+        double lastWidth = -1;
+        label.SizeChanged += (_, _) =>
+        {
+            var w = label.Width;
+            if (w <= 0 || Math.Abs(w - lastWidth) < 0.5) return;
+            lastWidth = w;
+            label.FontSize = maxSize;
+            var need = label.Measure(double.PositiveInfinity, double.PositiveInfinity).Width;
+            if (need > w) label.FontSize = Math.Max(minSize, Math.Floor(maxSize * w / need * 0.97));
+        };
+        return label;
+    }
 
     // ---------- Type ----------
 
@@ -148,7 +170,9 @@ public static partial class Ui
             Opacity = 0.9,
             HorizontalOptions = LayoutOptions.Center,
             VerticalOptions = LayoutOptions.Center,
-            InputTransparent = true,
+            // Android wraps input-transparent views in an untilted box that cut the tilted frame's corners off;
+            // stamps never lie on anything tappable, so there they simply take the touch.
+            InputTransparent = !OperatingSystem.IsAndroid(),
         };
     }
 
@@ -183,7 +207,7 @@ public static partial class Ui
             StrokeThickness = 1,
             Padding = new Thickness(Theme.Pad, 14, Theme.Pad, Theme.Pad),
             StrokeShape = new RoundRectangle { CornerRadius = new CornerRadius(0, 4, 4, 4) },
-            Shadow = new Shadow { Brush = Brush.Black, Opacity = 0.14f, Radius = 8, Offset = new Point(0, 4) },
+            Shadow = Ui.PaperShadow(0.14f, 8, 0, 4),
         };
         return new VerticalStackLayout { Spacing = 0, Children = { tabBorder, body } };
     }
@@ -318,7 +342,7 @@ public static partial class Ui
             StrokeShape = new RoundRectangle { CornerRadius = 2 },
             Rotation = tilt,
             Opacity = dim ? 0.45 : 1,
-            Shadow = new Shadow { Brush = Brush.Black, Opacity = 0.16f, Radius = 6, Offset = new Point(1, 3) },
+            Shadow = Ui.PaperShadow(0.16f, 6, 1, 3),
         };
     }
 
@@ -347,7 +371,9 @@ public static partial class Ui
         Margin = margin,
         Rotation = rotation,
         Opacity = opacity,
-        InputTransparent = true,
+        // Android boxes input-transparent views in an untilted frame that cuts tilted ink down to a rectangle;
+        // the stain lies behind everything and takes no taps there anyway.
+        InputTransparent = !OperatingSystem.IsAndroid(),
     };
 
     public enum Corner { TopLeft, TopRight, BottomLeft, BottomRight }
@@ -362,9 +388,13 @@ public static partial class Ui
     {
         var right = corner is Corner.TopRight or Corner.BottomRight;
         var bottom = corner is Corner.BottomLeft or Corner.BottomRight;
+        // Android clips a Border's content at its padding, not at its edge, so a stain could never reach the
+        // edge there (it showed as a square-cut blot inside the card). The padding moves inward, onto the content;
+        // the stain then shares the card's full area and only the Border's edge cuts it.
         var pad = sheet.Padding;
-        var outX = -(right ? pad.Right : pad.Left) - size * 0.3;
-        var outY = -(bottom ? pad.Bottom : pad.Top) - size * 0.3;
+        sheet.Padding = 0;
+        var outX = -size * 0.3;
+        var outY = -size * 0.3;
         var stain = new Image
         {
             Source = file,
@@ -373,7 +403,7 @@ public static partial class Ui
             Aspect = Aspect.AspectFit,
             Rotation = rotation,
             Opacity = opacity,
-            InputTransparent = true,
+            InputTransparent = !OperatingSystem.IsAndroid(), // see Stain
             HorizontalOptions = right ? LayoutOptions.End : LayoutOptions.Start,
             VerticalOptions = bottom ? LayoutOptions.End : LayoutOptions.Start,
             // the far-side margins cancel the stain's own size, so it never makes the sheet taller or wider
@@ -381,7 +411,7 @@ public static partial class Ui
         };
         var paper = new Grid();
         paper.Add(stain);
-        if (sheet.Content is { } content) paper.Add(content);
+        if (sheet.Content is { } content) paper.Add(new ContentView { Content = content, Padding = pad });
         sheet.Content = paper;
         return sheet;
     }

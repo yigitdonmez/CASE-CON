@@ -78,7 +78,7 @@ public sealed class LobbyView : ContentView, IStateView
             Rotation = 2,
             VerticalOptions = LayoutOptions.End,
             IsVisible = false,
-            Shadow = new Shadow { Brush = Brush.Black, Opacity = 0.14f, Radius = 6, Offset = new Point(1, 3) },
+            Shadow = Ui.PaperShadow(0.14f, 6, 1, 3),
         };
         Ui.Tappable(_qrTile, ShowBigQr);
 

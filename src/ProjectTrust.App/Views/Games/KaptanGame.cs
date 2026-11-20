@@ -226,7 +226,7 @@ public sealed class KaptanGame(GameClient client) : GameViewBase<KaptanView>(cli
             list.Add(g);
             if (i < players.Count - 1) list.Add(Ui.Rule());
         }
-        var sheet = Ui.Stained(Ui.Card(list, padding: 14), Ui.Corner.BottomRight, "stain_c.png", 80, -25);
+        var sheet = Ui.Stained(Ui.Card(list, padding: 14), Ui.Corner.TopRight, "stain_c.png", 80, -25);
         sheet.Rotation = 0.4;
         return sheet;
     }

@@ -83,6 +83,17 @@ public static partial class Ui
     }
 
     /// <summary>A sheet of paper: off-white, hairline edge, sharp corners, a faint drop shadow.</summary>
+    /// <summary>
+    /// The soft drop shadow under a sheet of paper. None on Android: there the shadow is drawn by a wrapper that
+    /// does not follow the view's Rotation / Translation, so tilted or sliding paper left a grey box behind.
+    /// </summary>
+    public static Shadow PaperShadow(float opacity, double radius, double x, double y) =>
+#if ANDROID
+        null!; // Shadow is declared non-null, but null is how MAUI means "no shadow"
+#else
+        new() { Brush = Brush.Black, Opacity = opacity, Radius = (float)radius, Offset = new Point(x, y) };
+#endif
+
     public static Border Card(View content, Color? bg = null, Color? stroke = null, double padding = Theme.Pad,
         double radius = Theme.Radius) => new()
     {
@@ -92,7 +103,7 @@ public static partial class Ui
         Stroke = stroke ?? Theme.Stroke,
         StrokeThickness = stroke == null ? 1 : 2,
         StrokeShape = new RoundRectangle { CornerRadius = radius },
-        Shadow = new Shadow { Brush = Brush.Black, Opacity = 0.10f, Radius = 6, Offset = new Point(0, 3) },
+        Shadow = Ui.PaperShadow(0.10f, 6, 0, 3),
     };
 
     /// <summary>Private info: a manila folder with a "GİZLİ" tab (see <see cref="Folder"/>).</summary>

@@ -41,7 +41,7 @@ public sealed class AzinlikGame(GameClient client) : GameViewBase<AzinlikView>(c
             BackgroundColor = filled ? c : Theme.Paper,
             StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = size / 2 },
             HorizontalOptions = LayoutOptions.Center,
-            Shadow = new Shadow { Brush = Brush.Black, Opacity = 0.14f, Radius = 4, Offset = new Point(0, 2) },
+            Shadow = Ui.PaperShadow(0.14f, 4, 0, 2),
         };
     }
 

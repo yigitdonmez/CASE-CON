@@ -95,7 +95,7 @@ public sealed class SicakPaketGame(GameClient client) : GameViewBase<SicakPaketV
             StrokeShape = new RoundRectangle { CornerRadius = 2 },
             VerticalOptions = LayoutOptions.Start,
             Rotation = -3,
-            Shadow = new Shadow { Brush = Brush.Black, Opacity = 0.2f, Radius = 5, Offset = new Point(1, 3) },
+            Shadow = Ui.PaperShadow(0.2f, 5, 1, 3),
         };
     }
 
@@ -157,7 +157,7 @@ public sealed class SicakPaketGame(GameClient client) : GameViewBase<SicakPaketV
             Stroke = Theme.Stroke,
             StrokeShape = new RoundRectangle { CornerRadius = Theme.RadiusSmall },
             Rotation = Ui.Tilt(index) * 0.35,
-            Shadow = new Shadow { Brush = Brush.Black, Opacity = 0.10f, Radius = 6, Offset = new Point(0, 3) },
+            Shadow = Ui.PaperShadow(0.10f, 6, 0, 3),
         };
         return new Tile
         {
