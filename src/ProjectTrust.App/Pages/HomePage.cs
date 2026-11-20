@@ -223,7 +223,7 @@ public sealed class HomePage : ContentPage
         _server.Unfocused += (_, _) => SaveServer();
         _serverBody = Ui.Stack(8,
             FormLine("Sunucu adresi", _server),
-            Ui.Type("Emülatör için http://10.0.2.2:5000, telefonda sunucu bilgisayarın yerel IP'si (ör. http://192.168.1.20:5000).",
+            Ui.Type("Boş bırakırsan canlı sunucu kullanılır. Sunucuyu kendi bilgisayarında çalıştırıyorsan onun yerel IP'sini yaz (ör. http://192.168.1.20:5000; emülatörde http://10.0.2.2:5000).",
                 Theme.FontLabel, Theme.TextMuted));
         _serverBody.IsVisible = false;
         _serverToggle = Ui.CaseLabel("▸ Sunucu ayarı", Theme.TextMuted);

@@ -506,3 +506,6 @@ reports/
 appsettings.*.local.json
 *.local.json
 .claude/settings.local.json
+
+# Downloadable builds (APK, Windows zip): shared directly, not kept in the repo
+dist/

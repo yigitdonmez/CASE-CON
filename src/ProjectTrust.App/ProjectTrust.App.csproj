@@ -34,6 +34,14 @@
 		<AssemblyName>CaseCon</AssemblyName>
 		<Product>CASE:CON</Product>
 
+		<!-- Release builds are trimmed; the SignalR payloads (Shared DTOs) are serialized by reflection, so keep it
+		     on and keep the contracts assembly whole. Without this the release app cannot talk to the server. -->
+		<JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+
+		<!-- Downloadable Android build: phones only (64- and 32-bit ARM), a plain APK for sideloading -->
+		<RuntimeIdentifiers Condition="'$(Configuration)' == 'Release' and $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">android-arm64;android-arm</RuntimeIdentifiers>
+		<AndroidPackageFormats Condition="'$(Configuration)' == 'Release' and $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">apk</AndroidPackageFormats>
+
 		<!-- Display name -->
 		<ApplicationTitle>CASE:CON</ApplicationTitle>
 
@@ -62,6 +70,10 @@
 	</PropertyGroup>
 	<ItemGroup Condition="'$(Demo)' != 'true'">
 		<Compile Remove="Demo\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<TrimmerRootAssembly Include="ProjectTrust.Shared" RootMode="All" />
 	</ItemGroup>
 
 	<ItemGroup>

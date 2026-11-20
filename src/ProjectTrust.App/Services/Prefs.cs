@@ -3,7 +3,11 @@ namespace ProjectTrust.App.Services;
 /// <summary>Persisted user settings and last-room credentials (for rejoin).</summary>
 public static class Prefs
 {
-    public const string DefaultServer = "http://10.0.2.2:5000"; // Android emulator -> host machine
+    /// <summary>The live server (Render). A LAN server can still be typed in under "Sunucu ayarı".</summary>
+    public const string DefaultServer = "https://casecon.onrender.com";
+
+    /// <summary>The old default (Android emulator -> this PC); a saved copy of it means "the default".</summary>
+    const string OldDefaultServer = "http://10.0.2.2:5000";
 
     public static string PlayerName
     {
@@ -13,7 +17,11 @@ public static class Prefs
 
     public static string ServerUrl
     {
-        get => Preferences.Default.Get("server", DefaultServer);
+        get
+        {
+            var saved = Preferences.Default.Get("server", DefaultServer);
+            return saved == OldDefaultServer ? DefaultServer : saved;
+        }
         set => Preferences.Default.Set("server", value);
     }
 
