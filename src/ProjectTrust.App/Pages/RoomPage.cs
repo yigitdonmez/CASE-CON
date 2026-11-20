@@ -1,4 +1,6 @@
+#if DEMO
 using ProjectTrust.App.Demo;
+#endif
 using ProjectTrust.App.Effects;
 using ProjectTrust.App.Services;
 using ProjectTrust.App.Styles;
@@ -16,7 +18,9 @@ namespace ProjectTrust.App.Pages;
 public sealed class RoomPage : ContentPage
 {
     readonly GameClient _client;
+#if DEMO
     readonly DemoController? _demo;
+#endif
     readonly ContentView _host = new();
     readonly Border _banner;
     readonly Label _bannerText;
@@ -24,11 +28,19 @@ public sealed class RoomPage : ContentPage
     string? _currentKey;
     IDispatcherTimer? _timer;
     bool _closing;
+    readonly Grid _layout;
 
-    public RoomPage(GameClient client, DemoController? demo = null)
+#if DEMO
+    public RoomPage(GameClient client, DemoController demo) : this(client)
+    {
+        _demo = demo;
+        _layout.Add(demo.BuildBar(), 0, 2);
+    }
+#endif
+
+    public RoomPage(GameClient client)
     {
         _client = client;
-        _demo = demo;
 
         // Teleprinter strip: ink paper, typed message, a red "signal lost" mark on the left.
         _bannerText = Ui.Type("Bağlantı koptu, yeniden bağlanılıyor…", Theme.FontLabel + 1, Theme.OnInk, true);
@@ -47,13 +59,12 @@ public sealed class RoomPage : ContentPage
             IsVisible = false,
         };
 
-        var grid = new Grid
+        var grid = _layout = new Grid
         {
             RowDefinitions = [new RowDefinition(GridLength.Auto), new RowDefinition(GridLength.Star), new RowDefinition(GridLength.Auto)],
         };
         grid.Add(_banner, 0, 0);
         grid.Add(_host, 0, 1);
-        if (demo != null) grid.Add(demo.BuildBar(), 0, 2);
 
         _host.Content = Ui.Stack(12, new ActivityIndicator { IsRunning = true }, Ui.Muted("Odaya bağlanılıyor…", Theme.FontBody));
         ((View)_host.Content).VerticalOptions = LayoutOptions.Center;
@@ -176,7 +187,9 @@ public sealed class RoomPage : ContentPage
         _client.RoomLost -= OnRoomLost;
         _client.StatusChanged -= OnStatus;
         if (Window != null) Window.Resumed -= OnResumed;
+#if DEMO
         _demo?.Stop();
+#endif
     }
 
     void OnKicked()

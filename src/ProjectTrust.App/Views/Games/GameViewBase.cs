@@ -141,7 +141,7 @@ public abstract class GameViewBase<T> : ContentView, IStateView, IRulesSheet whe
             else _ = Anim.Crossfade(_body, body);
         }
         Refresh(v);
-#if DEBUG
+#if DEMO
         // Dev aid for screenshots: TRUST_DEMO_RULES=1 opens the rules sheet on every game screen.
         if (Environment.GetEnvironmentVariable("TRUST_DEMO_RULES") == "1" && !_rulesLayer.IsVisible)
             Dispatcher.Dispatch(ShowRules);

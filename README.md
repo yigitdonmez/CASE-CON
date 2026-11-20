@@ -25,3 +25,18 @@ dotnet test tests/ProjectTrust.Server.Tests
 ```
 
 Ayrıntılar: `src/ProjectTrust.Server/README.md`.
+
+## Demo önizleme (yalnızca geliştirme)
+
+Bütün ekranların sunucusuz demo sahneleri normal derlemelere (Debug dahil) girmez. Ayrıca derlenir:
+
+```powershell
+dotnet build src/ProjectTrust.App -f net10.0-windows10.0.19041.0 -p:Demo=true --artifacts-path $env:TEMP\casecon_demo
+powershell -File tools/screen_sizes.ps1   # demo derlemesini kendisi yapar, ekran görüntülerini alır
+```
+
+## Canlıya alma (Render)
+
+Sunucu `Dockerfile` ile paketlenir, `render.yaml` Render ayarlarını taşır (ücretsiz plan, Frankfurt).
+Render paneli → **New → Blueprint** → bu depo. `main`'e her gönderimde Render kendini günceller.
+Ücretsiz plan 15 dakika trafik olmazsa uyur; ilk bağlantıda yaklaşık bir dakikada uyanır.

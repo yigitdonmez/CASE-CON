@@ -1,0 +1,14 @@
+# Render Blueprint for the CASE:CON game server.
+# Render dashboard -> New -> Blueprint -> pick this repository. Free plan for now: the service sleeps after
+# 15 minutes without traffic and takes about a minute to wake (the app waits and says so).
+services:
+  - type: web
+    name: casecon
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true

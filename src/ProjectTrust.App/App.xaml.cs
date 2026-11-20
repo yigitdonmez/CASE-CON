@@ -33,7 +33,7 @@ public partial class App : Application
 #endif
         window.Created += (_, _) => window.Dispatcher.Dispatch(() => FitToScreen(window));
 #endif
-#if DEBUG
+#if DEMO
         // Dev aid: TRUST_DEMO=1 opens the demo directly, TRUST_DEMO=auto also cycles all scenes.
         var demoEnv = Environment.GetEnvironmentVariable("TRUST_DEMO");
         if (!string.IsNullOrEmpty(demoEnv))

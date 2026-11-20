@@ -23,6 +23,15 @@ public class JoinLinkTests(WebApplicationFactory<Program> factory) : IClassFixtu
         Assert.Equal("http://192.168.1.20:5000", dto!.Base);
     }
 
+    /// <summary>On Render the request arrives as plain http on an internal host; QR codes must use the public https URL.</summary>
+    [Fact]
+    public async Task Join_base_uses_the_render_public_url()
+    {
+        var c = factory.WithWebHostBuilder(b => b.UseSetting("RENDER_EXTERNAL_URL", "https://casecon.onrender.com/")).CreateClient();
+        var dto = await c.GetFromJsonAsync<JoinBaseDto>(HubRoutes.JoinBase);
+        Assert.Equal("https://casecon.onrender.com", dto!.Base);
+    }
+
     [Fact]
     public async Task Join_base_never_hands_out_localhost()
     {

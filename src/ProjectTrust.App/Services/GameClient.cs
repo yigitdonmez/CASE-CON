@@ -87,7 +87,10 @@ public sealed class GameClient
         _conn = conn;
         _connUrl = url;
         SetStatus(ConnectionStatus.Connecting);
-        using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(8));
+        // A LAN server answers at once (or not at all: a wrong IP should fail fast). An online server may be asleep
+        // (Render's free plan wakes up in about a minute), so it gets time to wake.
+        var online = url.StartsWith("https://", StringComparison.OrdinalIgnoreCase);
+        using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(online ? 90 : 8));
         try
         {
             await conn.StartAsync(cts.Token);

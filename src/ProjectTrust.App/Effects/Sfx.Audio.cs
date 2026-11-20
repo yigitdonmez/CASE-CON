@@ -203,6 +203,6 @@ public static partial class Sfx
 
     static void Log(string msg)
     {
-        try { Demo.DevLog.Write("SFX " + msg); } catch { }
+        try { DevLog.Write("SFX " + msg); } catch { }
     }
 }

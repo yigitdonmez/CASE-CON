@@ -54,6 +54,16 @@
 		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
 	</PropertyGroup>
 
+	<!-- Demo preview (offline scenes of every screen, for testing and screenshots). Left out of every normal
+	     build, Debug included, so it never reaches a phone or a player. Build it on purpose with the MSBuild
+	     property Demo=true into its own output folder; tools/screen_sizes.ps1 does that by itself. -->
+	<PropertyGroup Condition="'$(Demo)' == 'true'">
+		<DefineConstants>$(DefineConstants);DEMO</DefineConstants>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(Demo)' != 'true'">
+		<Compile Remove="Demo\**" />
+	</ItemGroup>
+
 	<ItemGroup>
 		<!-- App Icon -->
 		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#E8D9B5" />

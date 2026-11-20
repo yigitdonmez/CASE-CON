@@ -1,0 +1,13 @@
+# Only the server and the shared contracts go into the image.
+**/bin/
+**/obj/
+.git/
+.vs/
+.vscode/
+src/ProjectTrust.App/
+tests/
+tools/
+research_notes/
+reports/
+*.md
+!src/ProjectTrust.Server/README.md

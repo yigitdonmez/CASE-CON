@@ -158,7 +158,7 @@ public sealed class LobbyView : ContentView, IStateView
             _hostSheet);
         body.Padding = new Thickness(Theme.Pad + 4, 18, Theme.Pad + 4, 28);
         var scroll = Ui.Scroll(body);
-#if DEBUG
+#if DEMO
         // Dev aid for screenshots: TRUST_DEMO_SCROLL=1 scrolls down to the settings sheet.
         if (Environment.GetEnvironmentVariable("TRUST_DEMO_SCROLL") == "1")
             Dispatcher.DispatchDelayed(TimeSpan.FromSeconds(1.2), () => _ = scroll.ScrollToAsync(0, 100000, false));

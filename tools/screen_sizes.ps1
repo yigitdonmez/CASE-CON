@@ -3,7 +3,8 @@
 #
 #   powershell -File tools/screen_sizes.ps1 [-Exe path\to\CaseCon.exe] [-Out folder] [-Sizes "360x640","393x852"]
 #
-# Needs a DEBUG build. Window sizes are in device-independent pixels.
+# Needs the demo build (Debug with -p:Demo=true). Without -Exe the script builds it itself into its own folder
+# (%TEMP%\casecon_demo), so the normal bin never contains the demo. Window sizes are in device-independent pixels.
 param(
     [string]$Exe = "",
     [string]$Out = "$env:TEMP\trust_screen_sizes",
@@ -19,7 +20,10 @@ param(
 )
 
 if (-not $Exe) {
-    $Exe = (Get-ChildItem "$PSScriptRoot\..\src\ProjectTrust.App\bin\Debug" -Recurse -Filter CaseCon.exe |
+    $demoOut = "$env:TEMP\casecon_demo"
+    dotnet build "$PSScriptRoot\..\src\ProjectTrust.App" -f net10.0-windows10.0.19041.0 -p:Demo=true --artifacts-path $demoOut |
+        Select-String " error |Hata" | ForEach-Object { Write-Host $_ }
+    $Exe = (Get-ChildItem "$demoOut\bin" -Recurse -Filter CaseCon.exe |
         Sort-Object LastWriteTime -Descending | Select-Object -First 1).FullName
 }
 Write-Host "exe: $Exe"

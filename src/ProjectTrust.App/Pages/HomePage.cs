@@ -270,7 +270,7 @@ public sealed class HomePage : ContentPage
         _root.Padding = new Thickness(22, 20, 22, 40);
         _root.MaximumWidthRequest = 520;
 
-#if DEBUG
+#if DEMO
         var demo = Ui.CaseLabel("Demo önizleme ▸", Theme.TextMuted, TextAlignment.Center);
         Ui.Tappable(demo, OpenDemo);
         _titleRoot.Add(demo);
@@ -483,11 +483,26 @@ public sealed class HomePage : ContentPage
         if (_error.IsVisible) _ = Anim.ShakeOnce(_error, 8, 4);
     }
 
+    int _busyRun;
+
     void SetBusy(bool busy)
     {
         _isBusy = busy;
         _busy.IsVisible = _busy.IsRunning = busy;
-        if (busy) ShowError(null);
+        var run = ++_busyRun;
+        if (busy)
+        {
+            ShowError(null);
+            // A sleeping online server takes about a minute to wake: say so instead of a silent spinner.
+            Dispatcher.DispatchDelayed(TimeSpan.FromSeconds(5), () =>
+            {
+                if (run != _busyRun || !_isBusy) return;
+                _error.Text = "▸ Sunucu uyanıyor, bu bir dakika kadar sürebilir…";
+                _error.TextColor = Theme.Blue;
+                _error.IsVisible = true;
+            });
+        }
+        else if (_error.TextColor == Theme.Blue) ShowError(null);
         UpdateButtons();
     }
 
@@ -547,6 +562,7 @@ public sealed class HomePage : ContentPage
         App.SetRoot(new RoomPage(_client));
     }
 
+#if DEMO
     void OpenDemo()
     {
         var demo = new Demo.DemoController(_client);
@@ -554,4 +570,5 @@ public sealed class HomePage : ContentPage
         App.SetRoot(page);
         demo.Start();
     }
+#endif
 }

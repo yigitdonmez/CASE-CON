@@ -1,4 +1,4 @@
-namespace ProjectTrust.App.Demo;
+namespace ProjectTrust.App.Services;
 
 /// <summary>Tiny debug log (app data folder) used to diagnose crashes during development.</summary>
 public static class DevLog

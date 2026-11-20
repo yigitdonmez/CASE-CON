@@ -4,8 +4,10 @@ using ProjectTrust.Shared;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Listen on all interfaces so phones on the same Wi-Fi can reach the PC's LAN IP.
-builder.WebHost.UseUrls(builder.Configuration["urls"] ?? "http://0.0.0.0:5000");
+// Listen on all interfaces so phones on the same Wi-Fi can reach the PC's LAN IP. Hosts such as Render tell the
+// app which port to use through PORT (they terminate HTTPS in front of it).
+var port = builder.Configuration["PORT"];
+builder.WebHost.UseUrls(builder.Configuration["urls"] ?? $"http://0.0.0.0:{(string.IsNullOrWhiteSpace(port) ? "5000" : port)}");
 
 builder.Services.AddSignalR().AddJsonProtocol(o => HubJson.Configure(o.PayloadSerializerOptions));
 builder.Services.AddCors(o => o.AddDefaultPolicy(p => p

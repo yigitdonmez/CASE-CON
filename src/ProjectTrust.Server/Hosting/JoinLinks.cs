@@ -11,8 +11,8 @@ namespace ProjectTrust.Server.Hosting;
 /// "Uygulamada aç" button launches the app through <c>casecon://join?code=…&amp;server=…</c> with the room code and
 /// this server's address filled in (no typing an IP).
 ///
-/// <c>{base}</c> is the address other phones can reach: <c>Trust:PublicUrl</c> when the server is hosted online,
-/// otherwise the address the request came in on, or — when that is localhost (the host's own PC) — the PC's LAN IP.
+/// <c>{base}</c> is the address other phones can reach: <c>Trust:PublicUrl</c> when set, else the public address
+/// Render gives the service (<c>RENDER_EXTERNAL_URL</c>), otherwise the address the request came in on, or — when that is localhost (the host's own PC) — the PC's LAN IP.
 /// </summary>
 public static partial class JoinLinks
 {
@@ -39,6 +39,7 @@ public static partial class JoinLinks
     public static string BaseUrl(HttpRequest req, IConfiguration cfg)
     {
         var configured = cfg["Trust:PublicUrl"];
+        if (string.IsNullOrWhiteSpace(configured)) configured = cfg["RENDER_EXTERNAL_URL"];
         if (!string.IsNullOrWhiteSpace(configured)) return configured.Trim().TrimEnd('/');
 
         var host = req.Host.Host;

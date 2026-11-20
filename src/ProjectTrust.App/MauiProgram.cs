@@ -25,8 +25,8 @@ public static class MauiProgram
 
 #if DEBUG
         builder.Logging.AddDebug();
-        AppDomain.CurrentDomain.UnhandledException += (_, e) => Demo.DevLog.Write("CRASH " + e.ExceptionObject);
-        TaskScheduler.UnobservedTaskException += (_, e) => Demo.DevLog.Write("UNOBSERVED " + e.Exception);
+        AppDomain.CurrentDomain.UnhandledException += (_, e) => DevLog.Write("CRASH " + e.ExceptionObject);
+        TaskScheduler.UnobservedTaskException += (_, e) => DevLog.Write("UNOBSERVED " + e.Exception);
 #endif
         return builder.Build();
     }
