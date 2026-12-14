@@ -6,7 +6,7 @@ telefonlar yalnızca kendi gizli bilgilerini görür ve buton basışlarını g�
 ## Çalıştırma
 
 ```powershell
-cd C:\Users\origin\Desktop\ProjectTrust
+cd CASE-CON   # deponun kök klasörü
 dotnet run --project src/ProjectTrust.Server
 ```
 
