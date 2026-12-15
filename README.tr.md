@@ -8,7 +8,7 @@ Telefonun yalnızca sırlarını ve butonlarını taşır. Yalan, pazarlık ve s
 
 ![Platformlar](https://img.shields.io/badge/platformlar-Android%20%7C%20Windows-1f1f1f)
 ![.NET](https://img.shields.io/badge/.NET-10-512bd4)
-![Lisans](https://img.shields.io/badge/lisans-MIT-b3261e)
+![Lisans](https://img.shields.io/badge/lisans-t%C3%BCm%20haklar%C4%B1%20sakl%C4%B1d%C4%B1r-b3261e)
 
 [English](README.md) · Türkçe
 
@@ -137,10 +137,15 @@ sunucu 15 dakika trafik olmazsa uyur ve yaklaşık bir dakikada uyanır; uygulam
 
 Görsel kurallar [`DESIGN.md`](DESIGN.md) içinde. Projenin kod adı *ProjectTrust*.
 
-## Lisans
+## Telif hakkı
 
-Kaynak kodu [MIT Lisansı](LICENSE) ile yayımlanır.
+Telif hakkı © 2026 yigitdonmez. Tüm hakları saklıdır.
 
-Pakete dahil varlıklar kendi lisanslarını korur: yazı tipleri SIL Open Font License 1.1 ve Apache 2.0
+CASE:CON'un kaynak kodu, metinleri, görselleri ve tasarımı burada yalnızca incelenmek için yayımlanmıştır ve
+herhangi bir lisans verilmez: yazılı izin olmadan kopyalanamaz, değiştirilemez, dağıtılamaz ve ticari amaçla
+kullanılamaz. Oyunu [Releases](https://github.com/yigitdonmez/CASE-CON/releases) sayfasından indirip
+oynayabilirsin.
+
+Pakete dahil üçüncü taraf varlıklar kendi lisanslarını korur: yazı tipleri SIL Open Font License 1.1 ve Apache 2.0
 ([`licenses/fonts`](licenses/fonts)), ses efektleri CC0
 ([`CREDITS.txt`](src/ProjectTrust.App/Resources/Raw/sfx/CREDITS.txt)).

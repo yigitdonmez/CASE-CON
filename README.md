@@ -8,7 +8,7 @@ Your phone holds your secrets and your buttons. The lying, the bargaining and th
 
 ![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20Windows-1f1f1f)
 ![.NET](https://img.shields.io/badge/.NET-10-512bd4)
-![License](https://img.shields.io/badge/license-MIT-b3261e)
+![License](https://img.shields.io/badge/license-all%20rights%20reserved-b3261e)
 
 English · [Türkçe](README.tr.md)
 
@@ -142,10 +142,15 @@ after 15 minutes without traffic and takes about a minute to wake up; the app wa
 
 Visual rules live in [`DESIGN.md`](DESIGN.md) (Turkish). The code name of the project is *ProjectTrust*.
 
-## License
+## Copyright
 
-The source code is released under the [MIT License](LICENSE).
+Copyright © 2026 yigitdonmez. All rights reserved.
 
-Bundled assets keep their own licenses: the fonts are under the SIL Open Font License 1.1 and Apache 2.0
+The source code, text, artwork and design of CASE:CON are published here for viewing only. No license is granted:
+they may not be copied, modified, redistributed or used commercially without written permission.
+You are welcome to download the builds from the [Releases](https://github.com/yigitdonmez/CASE-CON/releases)
+page and play the game.
+
+Bundled third-party assets keep their own licenses: the fonts are under the SIL Open Font License 1.1 and Apache 2.0
 ([`licenses/fonts`](licenses/fonts)), and the sound effects are CC0
 ([`CREDITS.txt`](src/ProjectTrust.App/Resources/Raw/sfx/CREDITS.txt)).
